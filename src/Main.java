@@ -6,14 +6,16 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("⚔️ DUNGEON QUEST ⚔️");
+        System.out.println("----------------------------------");
+        System.out.println("-      ⚔️ DUNGEON QUEST ⚔️      -");
+        System.out.println("----------------------------------");
 
         System.out.print("Digite o nome do herói: ");
         String nomeHeroi = scanner.next();
 
         Heroi heroi = new Heroi(nomeHeroi, 100, 20, 5);
 
-        // Itens iniciais // novo
+        // Itens iniciais
         heroi.adicionarItem(new Item("Poção Pequena", "cura", 20));
         heroi.adicionarItem(new Item("Poção Grande", "cura", 50));
         heroi.adicionarItem(new Item("Erva Medicinal", "cura", 15));
