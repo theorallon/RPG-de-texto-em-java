@@ -8,6 +8,7 @@ public class Heroi {
     private int defesa;
     private int pocoes;
     private int venenos;
+    private int xpMax;
     private int xp;
     private int nivel;
 
@@ -19,6 +20,7 @@ public class Heroi {
         this.defesa = defesa;
         this.pocoes = 3;
         this.venenos = 2;
+        this.xpMax = 40;
         this.xp = 0;
         this.nivel = 1;
     }
@@ -30,6 +32,7 @@ public class Heroi {
     public int getPocoes()  { return pocoes; }
     public int getVeneno()  { return venenos; }
     public int getXp()      { return xp; }
+
 
     public int atacar() {
         int variacao = (int)(Math.random() * 10) - 5;
@@ -44,7 +47,7 @@ public class Heroi {
         if(vidaAtual < 0) vidaAtual = 0;
 
         System.out.println(" 💔" + nome + " recebeu " + danoReal + " de dano! "
-        + "[❤️ " + vidaAtual + "/" + vidaMaxima + "]");
+                + "[❤️ " + vidaAtual + "/" + vidaMaxima + "]");
 
     }
 
@@ -78,23 +81,41 @@ public class Heroi {
     public void ganharXp(int quantidade) {
         xp += quantidade;
         System.out.println(" ⭐⬆" + quantidade + " XP! [Total: " + xp + "]");
-        if (nivel <= 2) {
-            if (xp >= 40)  {
-                nivel++;
-                System.out.println(" ⬆️Você evoluiu para o nível " + nivel + "!");
-                xp = 0;
+        if(nivel <= 2) {
+            xpMax = 40;
+            vidaMaxima = 120
+            vidaAtual += 10;
+            if (vidaAtual <= 60) {
+                pocoes ++;
+            } else {
+                veneno ++;
             }
-
-
-
         } else if (nivel <= 5) {
-            if (xp >= 100)  {
-                nivel++;
-                System.out.println(" ⬆️Você evoluiu para o nível " + nivel + "!");
-                xp = 0;
+            xpMax = 60
+            vidaMaxima = 150;
+            vidaAtual += 20
+            if (vidaAtual <= 75) {
+                pocoes ++;
+            } else {
+                veneno ++;
+            }
+        } else {
+            xpmax = 100
+            vidaMaxima = 200
+            vidaAtual += 30
+            if (vidaAtual <= 90) {
+                pocoes ++;
+            } else {
+                veneno ++;
             }
         }
-        
+
+
+        if (xp >= xpMax) {
+            xp = 0;
+            nivel++;
+        }
+
     }
 
     public boolean estaVivo() {
