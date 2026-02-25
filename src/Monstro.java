@@ -1,6 +1,5 @@
-import java.util.Random;
-
 public class Monstro {
+
     private String nome;
     private String emoji;
     private int vida;
@@ -8,7 +7,8 @@ public class Monstro {
     private int defesa;
     private int xpRecompensa;
 
-    public Monstro(String nome, String emoji, int vida, int ataque, int defesa, int xpRecompensa) {
+    public Monstro(String nome, String emoji, int vida,
+                   int ataque, int defesa, int xpRecompensa) {
         this.nome = nome;
         this.emoji = emoji;
         this.vida = vida;
@@ -18,8 +18,7 @@ public class Monstro {
     }
 
     public String getNome() { return emoji + " " + nome; }
-    public int getVida() { return vida;}
-    public int getXpRecompensa() {return  xpRecompensa; }
+    public int getXpRecompensa() { return xpRecompensa; }
 
     public int atacar() {
         int variacao = (int)(Math.random() * 8);
@@ -28,23 +27,13 @@ public class Monstro {
 
     public void receberDano(int dano) {
         int danoReal = dano - defesa;
-        if(danoReal < 1) danoReal = 1;
+        if (danoReal < 1) danoReal = 1;
 
         vida -= danoReal;
-        if(vida < 0) vida = 0;
+        if (vida < 0) vida = 0;
 
-        System.out.println(" 🗡️" + nome + " recebeu " + danoReal + " de dano! "
-                + "[❤️ " + vida +  "]");
-
-    }
-
-    //Para o monstro receber o veneno
-    public void receberVeneno() {
-        Random random = new Random();
-        int danoVeneno = random.nextInt(10) + 1;
-        defesa -= danoVeneno;
-        if (defesa <= 0) defesa = 0;
-        System.out.println("A defesa de " + nome + " caiu em " + danoVeneno + "!" + " [🛡️ "+ defesa +"]");
+        System.out.println("🗡️ " + nome + " recebeu " +
+                danoReal + " de dano! [❤️ " + vida + "]");
     }
 
     public boolean estaVivo() {
@@ -53,8 +42,8 @@ public class Monstro {
 
     public void exibirStatus() {
         System.out.println(emoji + " " + nome);
-        System.out.println(" ❤️ | Vida: " + vida);
-        System.out.println(" ⚔️ | Ataque: " + ataque);
-        System.out.println(" 🛡️ | Defesa: " + defesa);
+        System.out.println("❤️ Vida: " + vida);
+        System.out.println("⚔️ Ataque: " + ataque);
+        System.out.println("🛡️ Defesa: " + defesa);
     }
 }

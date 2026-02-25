@@ -1,9 +1,7 @@
-
-
 public class Item {
 
     private String nome;
-    private String tipo;
+    private String tipo;   // "cura"
     private int valor;
 
     public Item(String nome, String tipo, int valor) {
@@ -13,9 +11,9 @@ public class Item {
     }
 
     public void usar(Heroi heroi) {
-        if(tipo.equals("cura")) {
-            heroi.usarPocao();
-            System.out.println(" 🧪" + nome + " foi usado!");
+        if (tipo.equals("cura")) {
+            heroi.curar(valor); // novo
+            System.out.println("🧪 " + nome + " foi usado!");
         }
     }
 
@@ -23,7 +21,7 @@ public class Item {
         return nome + " [" + tipo + " +" + valor + "]";
     }
 
-    public String getNome() {return nome; }
+    public String getNome() { return nome; }
     public String getTipo() { return tipo; }
     public int getValor() { return valor; }
 }
